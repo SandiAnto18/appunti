@@ -277,4 +277,40 @@ def handleCreaGrafo(self, e):
         ft.Text(f"Numero di nodi: {self._model.getNumNodi()}")
     )
 
+#COMPONENTI CONNESSE E DIMENSIONE/LUNGHEZZA DELLA COMP/CONNESSA PIù GRANDE
 
+#MODEL.PY
+#import network as nx
+
+# a. "il numero di componenti connesse del grafo e la dimensione
+    #     (numero di album) della componente connessa più grande"
+    def getCompConnesse(self):
+
+        #ricavo la lista di gruppi: ogni gruppo è un insieme di albums (nodi)
+        gruppi_di_nodi=list(nx.connected_components(self._graph))
+        #li conto: quanti gruppi ci sono
+        numGruppi= len(gruppi_di_nodi)
+        #il gruppo con più album/con piu nodi: key=len "confronta le lunghezze"
+        gruppo_piu_grande= max(gruppi_di_nodi,key=len)
+
+        return numGruppi, len(gruppo_piu_grande) #dimensione/lunghezza del gruppo più grande
+
+#CONTROLLER.PY
+
+    def handleStampaInfo(self, e):
+        # PULISCO I RISULTATI PRECEDENTI
+        self._view._txt_result.controls.clear()
+
+        #CHIEDO i 2 output al model
+        numComp, dimensione = self._model.getCompConnesse()
+
+        # li mostro
+        self._view._txt_result.controls.append(
+            ft.Text(f"Numero di componenti connesse:{numComp}")
+        )
+        self._view._txt_result.controls.append(
+            ft.Text(f"Dimensione della componente connessa più grande:{dimensione} album")
+        )
+
+        # AGGIORNO LA PAGINA
+        self._view.update_page()
