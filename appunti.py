@@ -45,7 +45,7 @@
 # ============================================================
 
 @staticmethod
-def getAllCountries():
+def getAllCountries(c):
 
     conn = DBConnect.get_connection()
 
@@ -55,10 +55,11 @@ def getAllCountries():
 
     query = """
         SELECT DISTINCT country
+        and c=%s
         FROM customer
     """
 
-    cursor.execute(query)
+    cursor.execute(query,(c,))
 
     for row in cursor:
         results.append(row["country"])
